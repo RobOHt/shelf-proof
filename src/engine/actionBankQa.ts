@@ -8,7 +8,7 @@ import type {
 } from '../types';
 
 const PROMO_URGENCY_RE = /\b(\d+%\s*off|ends\s+tonight|ends\s+midnight|limited\s+time\s+offer|today\s+only|buy\s+now\s+before|act\s+now)\b/i;
-const MEDICAL_UNAPPROVED_RE = /\b(cures?\s+\w+|treats?\s+(?:anxiety|depression|diabetes|insomnia|disease)|clinically\s+proven\s+to\s+cure|prevents?\s+chronic\s+disease|melts?\s+belly\s+fat|fda\s+approved)\b/i;
+const MEDICAL_UNAPPROVED_RE = /\b(clinically\s+proven\s+to\s+cure\s+\w+|cures?\s+(?:insomnia|anxiety|diabetes|depression|disease|pain)|treats?\s+(?:anxiety|depression|diabetes|insomnia|disease)|prevents?\s+chronic\s+disease|melts?\s+belly\s+fat|fda\s+approved)\b/i;
 const REDDIT_SHILL_RE = /\b(not\s+affiliated|just\s+a\s+regular\s+customer|totally\s+randomly\s+discovered|click\s+my\s+link|use\s+code\s+[A-Z0-9]+|ref=promo|omg\s+you\s+must\s+buy)\b/i;
 const DEFAMATION_RE = /\b(tastes?\s+like\s+dust|garbage|trash|scam|stop\s+wasting\s+money\s+on|destroys?\s+[A-Z]\w+|throw\s+away)\b/i;
 const KNOWN_TYPO_RE = /\b(ofr|atalogue|Instacard|Walmar\s+Sparky|comemrce|everwhere|reccomends)\b/i;

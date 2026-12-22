@@ -216,14 +216,26 @@ export function analyzeAnswerIntegrity(preset: SkuPreset, answer: RecordedAgentA
     });
   }
 
-  // Deduplicate overlapping spans with identical start/end/matchedText
+  // Merge identical or overlapping text spans of the same violation kind into one clean exact slice
+  spans.sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
   const uniqueSpans: ClaimViolationSpan[] = [];
   for (const s of spans) {
-    if (!uniqueSpans.some((u) => u.start === s.start && u.end === s.end && u.matchedText === s.matchedText && u.kind === s.kind)) {
-      uniqueSpans.push(s);
+    const existing = uniqueSpans.find((u) => {
+      if (u.start === s.start && u.end === s.end && u.matchedText === s.matchedText && u.kind === s.kind) return true;
+      if (s.start >= 0 && u.start >= 0 && u.kind === s.kind && s.start < u.end && s.end > u.start) return true;
+      return false;
+    });
+    if (!existing) {
+      uniqueSpans.push({ ...s });
+    } else if (s.start >= 0 && existing.start >= 0) {
+      const mergedStart = Math.min(existing.start, s.start);
+      const mergedEnd = Math.max(existing.end, s.end);
+      existing.start = mergedStart;
+      existing.end = mergedEnd;
+      existing.matchedText = text.slice(mergedStart, mergedEnd);
+      existing.explanation = `AI answer claims "${existing.matchedText}", directly contradicting canonical AMP spec ("${existing.canonicalTruth}").`;
     }
   }
-  uniqueSpans.sort((a, b) => a.start - b.start);
 
   const criticalCount = uniqueSpans.filter((s) => s.severity === 'critical').length;
   const warningCount = uniqueSpans.filter((s) => s.severity === 'warning').length;

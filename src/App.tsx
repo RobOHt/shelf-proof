@@ -157,7 +157,7 @@ export default function App() {
               onClick={() => setActiveTab('audit')}
             >
               <Camera size={16} />
-              <span className="nav-item-label">Live Azoma Audit (Dec 21–22)</span>
+              <span className="nav-item-label">Live Azoma Audit</span>
               <span className="nav-badge neutral">{LIVE_AUDIT_RECEIPTS.length}</span>
             </button>
           </div>

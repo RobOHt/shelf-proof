@@ -334,7 +334,7 @@ export function runFullEvalHarness(): EvalSuiteSummary {
       () => {
         const rep = analyzeAnswerIntegrity(teaPreset, teaAlexa);
         const span = rep.spans.find(
-          (s) => s.kind === 'negation_inversion' && s.matchedText.toLowerCase() === 'oxygen-bleached',
+          (s) => s.kind === 'negation_inversion' && s.matchedText.toLowerCase().includes('oxygen-bleached'),
         );
         const exactSlice = Boolean(span && teaAlexa.answerText.slice(span.start, span.end) === span.matchedText);
         return {
@@ -384,7 +384,7 @@ export function runFullEvalHarness(): EvalSuiteSummary {
       () => {
         const rep = analyzeAnswerIntegrity(teaPreset, teaSparky);
         const span = rep.spans.find(
-          (s) => s.kind === 'allergen_fabrication' && s.matchedText.toLowerCase() === 'soy lecithin',
+          (s) => s.kind === 'allergen_fabrication' && s.matchedText.toLowerCase().includes('soy lecithin'),
         );
         const exactSlice = Boolean(span && teaSparky.answerText.slice(span.start, span.end) === span.matchedText);
         return {

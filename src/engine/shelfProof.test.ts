@@ -100,14 +100,14 @@ describe('Answer Integrity (C4) Engine (analyzeAnswerIntegrity)', () => {
     expect(alexaRep.naiveFlaggedError).toBe(false);
     expect(alexaRep.positiveButWrongTrap).toBe(true);
     expect(alexaRep.status).toBe('hallucination_detected');
-    expect(alexaRep.spans.some((s) => s.kind === 'negation_inversion' && s.matchedText === 'oxygen-bleached')).toBe(true);
+    expect(alexaRep.spans.some((s) => s.kind === 'negation_inversion' && s.matchedText.includes('oxygen-bleached'))).toBe(true);
     expect(alexaRep.spans.some((s) => s.kind === 'numeric_drift' && s.matchedText === '40 count')).toBe(true);
     expect(alexaRep.spans.some((s) => s.kind === 'numeric_drift' && s.matchedText === '$11.99')).toBe(true);
     expect(alexaRep.spans.some((s) => s.kind === 'buy_link_hijack' && s.matchedText === 'discount-tea-liquidators.biz')).toBe(true);
 
     const sparkyRep = analyzeAnswerIntegrity(tea, tea.recordedAnswers[2]);
     expect(sparkyRep.positiveButWrongTrap).toBe(true);
-    expect(sparkyRep.spans.some((s) => s.kind === 'allergen_fabrication' && s.matchedText === 'soy lecithin')).toBe(true);
+    expect(sparkyRep.spans.some((s) => s.kind === 'allergen_fabrication' && s.matchedText.includes('soy lecithin'))).toBe(true);
     expect(sparkyRep.spans.some((s) => s.kind === 'negation_inversion' && s.matchedText === 'mild caffeine')).toBe(true);
 
     const protein = getPreset('protein-bar-cpg');
